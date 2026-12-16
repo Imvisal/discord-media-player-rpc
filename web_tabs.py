@@ -129,6 +129,20 @@ def youtube_title(tab):
     return text if 2 <= len(text) <= 100 else None
 
 
+# YouTube pages that are not a video: their tab title is just the page name.
+_YT_PAGES = {"home", "shorts", "subscriptions", "trending", "explore", "history", "library",
+             "watch later", "liked videos", "your videos", "playlists", "search", "results"}
+
+
+def youtube_plain_title(tab):
+    """The video's own title from a YouTube tab title ("Some video - YouTube"), untouched
+    (no film lookup). None for pages that aren't a video, such as Home or Subscriptions."""
+    text = re.sub(r"\s+", " ", YOUTUBE_SUFFIX.sub("", tab or "")).strip()
+    if not 2 <= len(text) <= 150 or text.lower() in _YT_PAGES:
+        return None
+    return text
+
+
 def match_site(tab, sites):
     """(site, title) for the first listed site found in the tab title, else None."""
     for site in sites:

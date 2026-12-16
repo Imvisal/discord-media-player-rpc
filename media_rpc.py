@@ -119,9 +119,30 @@ def build_generic_activity(started_at, player_name, paused=False, end=None, hide
     return kwargs
 
 
+def build_plain_video_activity(title, started_at, end, player_name, paused=False, hide_button=False):
+    """A plain YouTube video: its own title, no poster, no online lookup."""
+    kwargs = {"details": title[:128].ljust(2)}
+    _timestamps(kwargs, started_at, end, paused)
+    if "name" in UPDATE_PARAMS:
+        kwargs["name"] = player_name         # card header: "Watching YouTube"
+        if paused:
+            kwargs["state"] = "Paused"
+    else:
+        kwargs["state"] = (f"Paused \u00b7 {player_name}" if paused else f"Watching {player_name}")[:128]
+    if FALLBACK_IMAGE:
+        kwargs["large_image"] = FALLBACK_IMAGE
+        kwargs["large_text"] = f"{title} \u00b7 {player_name}"[:128]
+    if "buttons" in UPDATE_PARAMS and not hide_button:
+        kwargs["buttons"] = [{"label": PROJECT_BUTTON, "url": PROJECT_URL}]
+    _watching_extras(kwargs, "DETAILS")
+    return kwargs
+
+
 def build_activity(media, started_at, end, player_name, paused=False, privacy=False,
-                   hide_button=False, show_extra=True):
+                   hide_button=False, show_extra=True, plain_video=False):
     """Discord card eka. started_at / end = timer / progress bar (None nam kisima ekak nae)."""
+    if plain_video and not privacy:
+        return build_plain_video_activity(media.title, started_at, end, player_name, paused, hide_button)
     if privacy or not media.matched:
         return build_generic_activity(started_at, player_name, paused, end, hide_button)
     details = media.display_title()
@@ -214,9 +235,11 @@ class RpcWorker(threading.Thread):
                 web_on = bool(cfg.get("web_enabled"))
                 web_sites = web_tabs.parse_sites(cfg.get("web_sites")) if web_on else None
                 youtube = bool(cfg.get("web_youtube"))
+                youtube_all = bool(cfg.get("web_youtube_all"))
                 playing = players.find_playing(web_sites or None, any_site=web_on and not web_sites,
-                                               youtube=youtube)
-                if playing is not None and playing.site and not media_info.resolve(playing.title).matched:
+                                               youtube=youtube, youtube_all=youtube_all)
+                if (playing is not None and playing.site and not playing.any_video
+                        and not media_info.resolve(playing.title).matched):
                     # Listed site, but this tab isn't a film or series (home page, search, ...): ignore it.
                     # The lookup is cached, so this doesn't hit the network on every poll.
                     playing = None
@@ -232,12 +255,17 @@ class RpcWorker(threading.Thread):
                     key = (player_name, raw, privacy)
                     if key != last_key:
                         # Privacy mode: film nama online hoyanne nae (file nama kisima thanakata yanne nae)
-                        media = media_info.Media(title="") if privacy else media_info.resolve(raw)
+                        if privacy:
+                            media = media_info.Media(title="")
+                        elif playing.any_video:
+                            media = media_info.Media(title=raw)      # plain video: no lookup
+                        else:
+                            media = media_info.resolve(raw)
                         played, play_since = 0.0, time.time()
                         paused, pause_polls = False, 0
                         last_key, last_lookup, last_sent = key, time.time(), None
                         self.emit("watching", (media, player_name, privacy))
-                    elif (not privacy and not (media.matched and media.poster)
+                    elif (not privacy and not playing.any_video and not (media.matched and media.poster)
                           and time.time() - last_lookup >= POSTER_RETRY_SECONDS):
                         # poster hambuna nae: network fail wela wage nam aye try karanna
                         # (media_info eke cache eka nisa hamadama network ekata yanne nae)
@@ -285,7 +313,8 @@ class RpcWorker(threading.Thread):
                             else:
                                 started_at = int((play_since or now) - played)
                         activity = build_activity(media, started_at, end, player_name, paused,
-                                                  privacy, show_extra=bool(cfg.get("show_extra")))
+                                                  privacy, show_extra=bool(cfg.get("show_extra")),
+                                                  plain_video=playing.any_video)
                         if (not same_activity(activity, last_sent)
                                 and (last_sent is None or now - last_sent_at >= MIN_UPDATE_SECONDS)):
                             rpc.update(**activity)
