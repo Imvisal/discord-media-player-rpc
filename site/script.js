@@ -147,3 +147,11 @@
   setInterval(update, 60 * 1000);
   document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
 })();
+
+
+/* hero video: respect "reduce motion" */
+(function () {
+  var v = document.querySelector('.hero-media video');
+  if (!v || !window.matchMedia) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+})();
