@@ -165,3 +165,14 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 
   .gal-app { grid-column: 1; grid-row: auto; position: static; }
   .gallery .gal-item:not(.gal-app) { grid-column: 1; }
 }
+
+/* live "using now" counter under the hero title */
+.live { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 7px 16px 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.live[hidden] { display: none; }
+.live strong { color: var(--strong); font-weight: 600; font-variant-numeric: tabular-nums; }
+.live-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #23d160; }
+.live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #23d160; animation: livePulse 1.8s ease-out infinite; }
+@keyframes livePulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.8); opacity: 0; } }
+.live.bump strong { animation: liveBump .5s ease; }
+@keyframes liveBump { 40% { color: var(--accent); } }
+@media (prefers-reduced-motion: reduce) { .live-dot::after, .live.bump strong { animation: none; } }

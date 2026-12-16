@@ -115,3 +115,35 @@
   });
   apply();
 })();
+
+
+/* Live "using now": installs that pinged in the last 45 minutes (from /api/live). Refreshes every minute. */
+(function () {
+  var box = document.getElementById('liveNow');
+  var count = document.getElementById('liveCount');
+  var label = document.getElementById('liveLabel');
+  if (!box || !window.fetch) return;
+  var shown = null;
+
+  function update() {
+    if (document.hidden) return;
+    fetch('/api/live', { cache: 'no-store' })
+      .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+      .then(function (d) {
+        var n = Number(d && d.now) || 0;
+        if (n < 1) { box.hidden = true; shown = null; return; }   // never show a "0"
+        label.textContent = n === 1 ? 'person using it now' : 'people using it now';
+        count.textContent = n.toLocaleString();
+        if (shown !== null && shown !== n) {
+          box.classList.remove('bump'); void box.offsetWidth; box.classList.add('bump');
+        }
+        shown = n;
+        box.hidden = false;
+      })
+      .catch(function () { /* keep whatever is shown; hide only if nothing loaded yet */ });
+  }
+
+  update();
+  setInterval(update, 60 * 1000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) update(); });
+})();
