@@ -50,19 +50,21 @@ code {
 .nav a:hover { color: var(--strong); }
 
 /* hero */
-.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 48px; align-items: center; padding: 56px 0 48px; }
+.hero { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; padding: 18px 0 40px; }
+main { overflow-x: clip; }
 /* soft glow behind the hero, no extra download */
 .hero::before { content: ""; position: absolute; z-index: -1; inset: -120px -12vw -40px; pointer-events: none;
   background:
     radial-gradient(520px 360px at 82% 38%, rgba(30, 123, 255, .20), transparent 70%),
     radial-gradient(460px 320px at 12% 6%, rgba(198, 244, 50, .07), transparent 70%); }
+.hero-media { margin-top: 22px; }
 .hero-media video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 404; border: 1px solid var(--line); border-radius: 16px; background: #0f131c; box-shadow: 0 24px 70px rgba(30, 123, 255, .16); }
-.eyebrow { font-family: var(--font-mono); font-size: 14px; color: var(--accent); margin-bottom: 20px; }
-h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 4.6vw, 62px); line-height: 1.04; letter-spacing: -.02em; color: var(--strong); }
-.lead { margin-top: 22px; max-width: 54ch; font-size: 19px; color: var(--muted); }
+.eyebrow { font-family: var(--font-mono); font-size: 14px; color: var(--accent); margin-bottom: 12px; }
+h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -.02em; color: var(--strong); }
+.lead { margin-top: 14px; max-width: 54ch; font-size: 18px; color: var(--muted); }
 .lead strong { color: var(--ink); font-weight: 500; }
-.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
-.fine { margin-top: 16px; font-size: 14px; color: var(--faint); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.fine { margin-top: 12px; font-size: 14px; color: var(--faint); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
@@ -173,7 +175,7 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(36px, 
 }
 
 /* live "using now" counter under the hero title */
-.live { display: inline-flex; align-items: center; gap: 10px; margin-top: 20px; padding: 7px 16px 7px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 14px 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
 .live[hidden] { display: none; }
 .live strong { color: var(--strong); font-weight: 600; font-variant-numeric: tabular-nums; }
 .live-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #23d160; }
