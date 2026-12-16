@@ -8,9 +8,6 @@ Windows only. No Python, no API keys, no setup: download the exe and run it.
   <img src="assets/logo.png" alt="Media RPC logo" width="96">
 </p>
 <p align="center">
-  <img src="assets/media-rpc-ad.gif" alt="Animated preview of Media RPC: the Discord Watching card with a live progress bar, the supported players, and the free Windows download" width="720">
-</p>
-<p align="center">
   <img src="assets/card-movie.png" alt="Discord Watching card for a film: poster, title with year and a live progress bar" width="49%">
   <img src="assets/card-series.png" alt="Discord Watching card for the series Silo: season 1 episode 2 and the episode title" width="49%">
 </p>
