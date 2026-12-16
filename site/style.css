@@ -57,6 +57,8 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(38px, 
 .lead strong { color: var(--ink); font-weight: 500; }
 .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
 .fine { margin-top: 16px; font-size: 14px; color: var(--faint); }
+.hero-gif { margin: 44px 0 0; max-width: 760px; }
+.hero-gif img { display: block; width: 100%; height: auto; border: 1px solid var(--line); border-radius: 16px; }
 
 .btn {
   display: inline-flex; align-items: center; gap: 10px;
