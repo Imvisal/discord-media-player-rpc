@@ -16,7 +16,7 @@ Windows only. No Python, no API keys, no setup: download the exe and run it.
   <img src="assets/card-members.png" alt="A server member list entry showing the film that member is watching" width="49%">
 </p>
 <p align="center">
-  <img src="assets/app-window.png" alt="The Media RPC window: now watching The Nice Guys with poster, progress, and the Ko-fi and Discord buttons" width="260">
+  <img src="assets/app-window.png" alt="The Media RPC window: now watching a film with poster, progress, and the Ko-fi and Discord buttons" width="260">
 </p>
 <p align="center"><sub>Movies with a live progress bar, series with season, episode and episode name, and right in the server member list. Illustrative render of the Discord cards.</sub></p>
 
