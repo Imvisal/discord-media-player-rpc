@@ -9,10 +9,10 @@ Windows only. No Python, no API keys, no setup: download the exe and run it.
 </p>
 <p align="center">
   <img src="assets/card-movie.png" alt="Discord Watching card for a film: poster, title with year and a live progress bar" width="49%">
-  <img src="assets/card-series.png" alt="Discord Watching card for the series Silo: season 1 episode 2 and the episode title" width="49%">
+  <img src="assets/card-series.png" alt="Discord Watching VLC card for the series Silo: season 1 episode 2 and the episode title" width="49%">
 </p>
 <p align="center">
-  <img src="assets/card-series-2.png" alt="Discord Watching card for the series The Mentalist with episode title and progress bar" width="49%">
+  <img src="assets/card-series-2.png" alt="Discord Watching KMPlayer card for the series The Mentalist with episode title and progress bar" width="49%">
   <img src="assets/card-members.png" alt="A server member list entry showing the film that member is watching" width="49%">
 </p>
 <p align="center">
