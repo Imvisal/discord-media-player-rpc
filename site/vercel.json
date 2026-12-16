@@ -10,5 +10,11 @@
       "destination": "https://github.com/Imvisal/discord-media-player-rpc/releases/latest/download/MediaRPC.exe",
       "permanent": false
     }
+  ],
+  "rewrites": [
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    }
   ]
 }

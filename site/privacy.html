@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy | Media RPC</title>
+  <meta name="description" content="What the Media RPC app and website do with your data: what stays on your PC, what is sent over the internet, and how to turn it off.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://discord-media-player-rpc-site.vercel.app/privacy">
+  <meta name="theme-color" content="#000000">
+  <meta property="og:site_name" content="Media RPC">
+  <meta property="og:title" content="Privacy Policy | Media RPC">
+  <meta property="og:description" content="What the Media RPC app and website do with your data, and how to turn it off.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://discord-media-player-rpc-site.vercel.app/privacy">
+  <meta property="og:image" content="https://discord-media-player-rpc-site.vercel.app/og.png">
+
+  <link rel="icon" type="image/png" href="logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header container">
+    <a href="/" class="brand">
+      <img src="logo.png" alt="" width="28" height="28">
+      Media RPC
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a href="/">Home</a>
+      <a href="/#faq">FAQ</a>
+    </nav>
+  </header>
+
+  <main>
+    <article class="container prose">
+      <p class="eyebrow">&gt; Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: 16 December 2026</p>
+
+      <p>Media RPC is a free, open-source Windows app (and this website) made by Visal Udyogi. It shows the film or episode you are watching as a "Watching" card on your Discord profile. This page explains, in plain words, what it does with your data. The code is public on <a href="https://github.com/Imvisal/discord-media-player-rpc" rel="noopener">GitHub</a>, so you can check every claim below.</p>
+
+      <h2>The short version</h2>
+      <ul>
+        <li>There is no account, no sign-in, no advertising and no tracking cookies.</li>
+        <li>The app reads the title of your video player's window on your own PC. It never uploads your files or your video.</li>
+        <li>The only thing the app sends to the author's server is a random install id and the app version. You can turn it off in Settings.</li>
+        <li>Privacy mode keeps the film name off Discord and off every online lookup.</li>
+      </ul>
+
+      <h2>1. The app</h2>
+
+      <h3>What it reads on your PC</h3>
+      <p>Media RPC reads the window title of supported players (PotPlayer, VLC, KMPlayer, MPC-HC, MPC-BE, SMPlayer, mpv, GOM Player) to work out what you are watching. For PotPlayer, VLC, MPC-HC and MPC-BE it also reads the playback position so the progress bar follows seeking and pausing. If website detection is on, it reads the tab title of Chrome, Edge, Firefox, Brave, Opera and Vivaldi, but only for a tab that is playing sound, and only to check whether it is a real film or series. YouTube is a separate opt-in. All of this happens on your computer.</p>
+
+      <h3>What it sends to Discord</h3>
+      <p>The app talks to your Discord desktop app on the same PC (Discord Rich Presence). What it passes on is shown on your Discord profile to other people: the player name, the cleaned-up title, season and episode, a poster, the genre and rating (if found and enabled), and the playback times. Discord's own <a href="https://discord.com/privacy" rel="noopener">privacy policy</a> applies to what Discord does with it. If you do not want others to see the title, turn on privacy mode, which shows only "Watching" and your player's name.</p>
+
+      <h3>Online lookups for posters and episode names</h3>
+      <p>To find a poster, episode name, genre and rating, the app sends the cleaned-up title (and year, season and episode when known) to public movie and TV databases: TVmaze, AniList, iTunes (Apple), IMDb suggestions, Wikipedia and Cinemeta. The file name, folder and the rest of your PC are not sent. These requests come directly from your PC, so those services can see your IP address, as with any website. Their own policies apply. With privacy mode on, the title is not looked up online.</p>
+
+      <h3>Update checks</h3>
+      <p>The app asks GitHub whether a newer release exists (shortly after it starts, then every few hours), and downloads it from GitHub Releases when it updates (automatic updates are on by default and can be switched off in Settings). Downloads are checked against a SHA-256 checksum before installing. GitHub can see your IP address for these requests.</p>
+
+      <h3>Anonymous usage count</h3>
+      <p>So the author can see roughly how many people use the app, it sends one small request to this website's server about every 30 minutes while it runs. It contains only:</p>
+      <ul>
+        <li>a random install id, made once on your PC and not derived from your hardware, name or account, and</li>
+        <li>the app version number.</li>
+      </ul>
+      <p>It never contains film names, file names, what you watch or any personal data. The server code stores the install id, the version, the time of the first and latest request and a "Windows" flag, and does not store IP addresses (see "Hosting" under "This website" for what the host itself may log). You can switch this off in <strong>Settings &rarr; Status &rarr; "Send an anonymous usage count"</strong>. The app works the same either way.</p>
+
+      <h3>What stays on your PC</h3>
+      <p>Your settings (privacy mode, pause behaviour, which options are on, the random install id and so on) are saved in a local <code>settings.json</code> file. "Start with Windows" is on by default and adds a standard Windows start-up entry; you can switch it off in Settings or the tray menu. Deleting the app and that file removes it all.</p>
+
+      <h2>2. This website</h2>
+      <ul>
+        <li><strong>No analytics and no cookies.</strong> The page does not use tracking scripts, advertising or cookies.</li>
+        <li><strong>Hosting.</strong> The site is hosted on Vercel, which, like any web host, processes standard request data (such as IP address and browser type) to deliver and secure the site and may keep ordinary server logs.</li>
+        <li><strong>Fonts.</strong> Fonts load from Google Fonts, so Google receives your IP address when the page loads.</li>
+        <li><strong>Live numbers.</strong> The download count and latest version come from the public GitHub Releases API, requested by your browser. The "using it now" figure is a single number from this site's own server, with nothing about who is counted.</li>
+        <li><strong>Links out.</strong> The download button goes to GitHub, "Support me" goes to Ko-fi and "Join our Discord server" goes to Discord. Each of those services has its own privacy policy.</li>
+      </ul>
+
+      <h2>3. What is never collected</h2>
+      <p>Media RPC does not collect your name, email, Discord account details, film titles, file names, viewing history or contact lists, and it does not sell or share data with advertisers.</p>
+
+      <h2>4. Your choices</h2>
+      <ul>
+        <li>Turn on <strong>privacy mode</strong> to hide the title on Discord and skip online lookups.</li>
+        <li>Turn off the <strong>anonymous usage count</strong> in Settings.</li>
+        <li>Turn off <strong>genre and rating</strong>, <strong>website detection</strong> or show-while-paused in Settings.</li>
+        <li>Close the app from the system tray to stop everything, or uninstall by deleting the exe and its <code>settings.json</code>.</li>
+        <li>To have your random install id removed from the usage count, send it to the contact below (it is in your <code>settings.json</code> as <code>install_id</code>).</li>
+      </ul>
+
+      <h2>5. Children</h2>
+      <p>Media RPC is a general-purpose tool and is not aimed at children. It does not knowingly collect personal information from anyone.</p>
+
+      <h2>6. Changes</h2>
+      <p>If this policy changes, the date at the top changes and the new version is published on this page. Past versions are in the repository history on GitHub.</p>
+
+      <h2>7. Contact</h2>
+      <p>Questions or requests: open an issue on <a href="https://github.com/Imvisal/discord-media-player-rpc/issues" rel="noopener">GitHub</a> or message the author in the <a href="https://discord.gg/jFzf46hEwf" rel="noopener">Discord server</a>.</p>
+    </article>
+  </main>
+
+  <footer class="site-footer container">
+    <span>&copy; 2026 Visal Udyogi</span>
+    <a href="/">Home</a>
+    <a href="https://discord.gg/jFzf46hEwf" rel="noopener">Join our Discord server</a>
+  </footer>
+
+</body>
+</html>

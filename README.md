@@ -179,6 +179,10 @@ The text after "Watching" is the name of the **Discord Application**. Open the [
 
 When no poster is found Discord shows a "?" placeholder. To replace it, upload an image named `default_poster` under **Rich Presence > Art Assets** in the Developer Portal. It is used automatically.
 
+## Privacy
+
+No account, no ads, no tracking. The app reads your player's window title on your own PC, looks up posters from public movie databases, and (optionally) sends an anonymous usage count: a random install id and the version, never film names. Privacy mode keeps the title off Discord and off online lookups. Full details: [Privacy Policy](https://discord-media-player-rpc-site.vercel.app/privacy).
+
 ## Run from source
 
 Requires Windows and Python 3.
