@@ -57,7 +57,8 @@ main { overflow-x: clip; }
   background:
     radial-gradient(520px 360px at 82% 38%, rgba(30, 123, 255, .20), transparent 70%),
     radial-gradient(460px 320px at 12% 6%, rgba(198, 244, 50, .07), transparent 70%); }
-.hero-media { margin-top: 22px; }
+.hero-media { margin-top: 22px; display: flex; flex-direction: column; align-items: center; }
+.hero-media video { align-self: stretch; }
 .hero-media video { display: block; width: 100%; height: auto; aspect-ratio: 720 / 404; border: 1px solid var(--line); border-radius: 16px; background: #0f131c; box-shadow: 0 24px 70px rgba(30, 123, 255, .16); }
 .eyebrow { font-family: var(--font-mono); font-size: 14px; color: var(--accent); margin-bottom: 12px; }
 h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 4vw, 54px); line-height: 1.04; letter-spacing: -.02em; color: var(--strong); }
@@ -175,9 +176,9 @@ h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(34px, 
 }
 
 /* live "using now" counter under the hero title */
-.live { display: inline-flex; align-items: center; gap: 10px; margin-top: 14px; padding: 6px 14px 6px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); font-family: var(--font-mono); font-size: 14px; color: var(--muted); }
+.live { display: inline-flex; align-items: center; gap: 12px; margin-top: 16px; padding: 9px 20px 9px 16px; border: 1px solid rgba(35, 209, 96, .4); border-radius: 999px; background: rgba(10, 22, 16, .85); box-shadow: 0 8px 30px rgba(35, 209, 96, .16); font-family: var(--font-mono); font-size: 14px; color: #cfe9d8; }
 .live[hidden] { display: none; }
-.live strong { color: var(--strong); font-weight: 600; font-variant-numeric: tabular-nums; }
+.live strong { color: #fff; font-size: 16px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .live-dot { position: relative; width: 9px; height: 9px; border-radius: 50%; background: #23d160; }
 .live-dot::after { content: ""; position: absolute; inset: 0; border-radius: 50%; background: #23d160; animation: livePulse 1.8s ease-out infinite; }
 @keyframes livePulse { from { transform: scale(1); opacity: .7; } to { transform: scale(2.8); opacity: 0; } }
