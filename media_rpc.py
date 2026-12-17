@@ -71,6 +71,7 @@ TIMESTAMP_TOLERANCE = 3   # seconds: me tharamak wenas unoth witharai aluth time
                           # (seek karaddi wenas wenawa, 1s rounding wage dewal ignore wenawa)
 RETRY_SECONDS = 5     # Discord connect wenne nathnam aye try karana gaman
 POSTER_RETRY_SECONDS = 30   # poster nathnam aye hoyala balana gaman (seconds)
+PLAIN_VIDEO = "plain-video"    # marks a plain YouTube video (title shown as it is, never looked up)
 UPDATE_CHECK_SECONDS = 6 * 3600   # aluth version ekak thiyenawada balana gaman
 UPDATE_FIRST_CHECK_MS = 5000      # app eka open wela tikak passe palaweni check eka
 POSTER_W, POSTER_H = 96, 144      # poster thumbnail in the "Now watching" card (2:3)
@@ -258,7 +259,7 @@ class RpcWorker(threading.Thread):
                         if privacy:
                             media = media_info.Media(title="")
                         elif playing.any_video:
-                            media = media_info.Media(title=raw)      # plain video: no lookup
+                            media = media_info.Media(title=raw, info_label=PLAIN_VIDEO)   # no lookup
                         else:
                             media = media_info.resolve(raw)
                         played, play_since = 0.0, time.time()
@@ -535,12 +536,14 @@ class App:
         if media is None:
             self.progress, self.progress_at = None, 0.0
             self.hint_label.config(text="")
-        hidden = media is not None and (privacy or not media.matched)    # Discord ekata title eka yanne nae
+        plain = media is not None and media.info_label == PLAIN_VIDEO and not privacy
+        hidden = media is not None and not plain and (privacy or not media.matched)   # title not sent to Discord
         if self.tray is not None:
             try:      # tray icon eke hover tooltip eka (127 akuru wala sima ekak thiyenawa)
                 tip = APP_TITLE
                 if media is not None:
                     tip = (f"Watching {player_name}" if hidden
+                           else media.title if plain
                            else f"{media.display_title()} {media.subtitle()}")
                 self.tray.title = tip[:127]
             except Exception:
@@ -552,6 +555,13 @@ class App:
             self.poster_label.config(
                 text="Privacy mode: title hidden on Discord" if privacy
                 else "Not a movie / TV series (title hidden on Discord)")
+            self.set_poster(None)
+            self.watch_started = time.time()
+        elif plain:
+            self.heading_label.config(text=f"NOW WATCHING · {player_name.upper()}")
+            self.title_label.config(text=media.title)
+            self.sub_label.config(text="Video")
+            self.poster_label.config(text="Title only (not looked up online)")
             self.set_poster(None)
             self.watch_started = time.time()
         elif media is not None:

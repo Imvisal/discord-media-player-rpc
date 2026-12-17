@@ -247,13 +247,35 @@ class SettingsWindow:
         for browser, tab in tabs[:6]:
             match = web_tabs.match_site(tab, sites) if sites else None
             shown = tab if len(tab) <= 60 else tab[:57] + "..."
+            tags = []
+            if web_tabs.is_youtube(tab):
+                tags.append("YouTube")
+            state = players.browser_audio_state(browser)
+            tags.append({True: "sound playing", False: "silent", None: "sound unknown"}[state])
+            tag = " [" + ", ".join(tags) + "]"
             if match:
                 hit = True
-                lines.append(f"{browser}: \"{shown}\"  ->  {match[1]}")
+                lines.append(f"{browser}: \"{shown}\"{tag}  ->  {match[1]}")
+            elif sites:
+                lines.append(f"{browser}: \"{shown}\"{tag}  (not on your list)")
             else:
-                lines.append(f"{browser}: \"{shown}\"  (not on your list)")
+                lines.append(f"{browser}: \"{shown}\"{tag}")
         if not sites:
             lines.append("Add the site's name above (as it appears in the tab title) to detect it.")
+        try:
+            now = players.find_playing(
+                sites or None,
+                any_site=bool(self.settings.get("web_enabled")) and not sites,
+                youtube=bool(self.settings.get("web_youtube")),
+                youtube_all=bool(self.settings.get("web_youtube_all")))
+        except Exception:
+            now = None
+        if now is not None and now.site:
+            hit = True
+            lines.append(f"Media RPC would show now: {now.title}  ({now.player.name})")
+        elif now is None:
+            lines.append("Media RPC would show nothing now. A browser tab is only used while it "
+                         "is playing sound.")
         self._say("\n".join(lines), GREEN if hit else MUTED)
 
     def _say(self, text, color):
