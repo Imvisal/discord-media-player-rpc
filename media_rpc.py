@@ -55,6 +55,7 @@ CLIENT_ID = "1561956752105283635"
 APP_TITLE = "Media RPC"
 
 # Discord card eke "Get Media RPC" button eka yana link eka (Steam eke "Get on Steam" wage).
+YOUTUBE_ICON = "https://discord-media-player-rpc-site.vercel.app/youtube.png"   # card image for plain YouTube videos
 PROJECT_URL = "https://discord-media-player-rpc-site.vercel.app/"   # button on the Discord card: the download site
 PROJECT_BUTTON = "Get Media RPC"
 SUPPORT_URL = "https://ko-fi.com/mediarpc"      # "Support" link in the window and tray menu
@@ -130,9 +131,8 @@ def build_plain_video_activity(title, started_at, end, player_name, paused=False
             kwargs["state"] = "Paused"
     else:
         kwargs["state"] = (f"Paused \u00b7 {player_name}" if paused else f"Watching {player_name}")[:128]
-    if FALLBACK_IMAGE:
-        kwargs["large_image"] = FALLBACK_IMAGE
-        kwargs["large_text"] = f"{title} \u00b7 {player_name}"[:128]
+    kwargs["large_image"] = YOUTUBE_ICON
+    kwargs["large_text"] = f"{title} \u00b7 {player_name}"[:128]
     if "buttons" in UPDATE_PARAMS and not hide_button:
         kwargs["buttons"] = [{"label": PROJECT_BUTTON, "url": PROJECT_URL}]
     _watching_extras(kwargs, "DETAILS")
