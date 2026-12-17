@@ -223,6 +223,15 @@ def find_playing(web_sites=None, any_site=False, youtube=False, youtube_all=Fals
     return None
 
 
+def browser_audio_state(browser_name):
+    """True / False / None (unknown) for a browser's audio, by its name ("Chrome"). Used by the
+    Settings 'check' button to show why a tab is or isn't picked up."""
+    for browser in web_tabs.BROWSERS:
+        if browser.name == browser_name:
+            return _audio_state(browser.exe_prefixes)
+    return None
+
+
 def browser_tabs():
     """[(browser name, active tab title)] for every browser window. Used by the Settings 'check' button."""
     tabs = []
