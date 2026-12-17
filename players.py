@@ -37,6 +37,7 @@ class Playing(NamedTuple):
     paused: bool        # best guess from the title / audio session
     hwnd: int           # the player's window (PotPlayer's position is read through it)
     site: str = ""      # set when this is a website in a browser (player.name is then the site name)
+    any_video: bool = False   # a plain YouTube video: show its title as it is, no film lookup
 
 
 PLAYERS = (
@@ -169,11 +170,12 @@ def _visible_windows():
     return windows
 
 
-def find_playing(web_sites=None, any_site=False, youtube=False):
+def find_playing(web_sites=None, any_site=False, youtube=False, youtube_all=False):
     """Film thiyena player eka hoyanawa.
     Playing(player, title, paused, hwnd, site) ho None. paused = True nam player eka pause karala.
     web_sites = browser tab walin balanna ona site nam (Settings); None nam browsers balanne nae.
     youtube = YouTube tab walin film / series detect karanna (Settings checkbox eka).
+    youtube_all = show ANY YouTube video (title only, never looked up online).
     any_site = site list eka nathuwa: sound eka enawa browser tab ekak film ekak da kiyala balanawa.
     Video player ekak thiyenawanam eka ma issellama; browser eka passe."""
     found = []
@@ -187,22 +189,25 @@ def find_playing(web_sites=None, any_site=False, youtube=False):
                     found.append((player, media, bool(PAUSED_TITLE.search(title)), hwnd))
                 break
         else:
-            browser = web_tabs.browser_for_exe(exe) if (web_sites or any_site or youtube) else None
+            browser = web_tabs.browser_for_exe(exe) if (web_sites or any_site or youtube or youtube_all) else None
             tab = web_tabs.tab_title(browser, title) if browser else None
             if tab and web_tabs.is_youtube(tab):
                 # YouTube is only used when its own checkbox is on, and only while it makes sound
-                guess = web_tabs.youtube_title(tab) if youtube else None
+                if youtube_all:
+                    guess, plain = web_tabs.youtube_plain_title(tab), True
+                else:
+                    guess, plain = (web_tabs.youtube_title(tab) if youtube else None), False
                 if guess and _audio_state(browser.exe_prefixes) is True:
-                    web_found.append((browser, "YouTube", guess, hwnd))
+                    web_found.append((browser, "YouTube", guess, hwnd, plain))
                 continue
             hit = web_tabs.match_site(tab, web_sites) if (tab and web_sites) else None
             if hit:
-                web_found.append((browser, hit[0], hit[1], hwnd))
+                web_found.append((browser, hit[0], hit[1], hwnd, False))
             elif tab and any_site and not web_sites:
                 # Only a tab that is making sound is looked at: nothing is searched for silent tabs
                 guess = web_tabs.guess_title(tab)
                 if guess and _audio_state(browser.exe_prefixes) is True:
-                    web_found.append((browser, browser.name, guess, hwnd))
+                    web_found.append((browser, browser.name, guess, hwnd, False))
 
     if found:
         player, media, title_paused, hwnd = found[0]
@@ -211,10 +216,10 @@ def find_playing(web_sites=None, any_site=False, youtube=False):
         paused = title_paused or (_audio_state(player.exe_prefixes) is False)
         return Playing(player, media, paused, hwnd)
     if web_found:
-        browser, site, title, hwnd = web_found[0]
+        browser, site, title, hwnd, plain = web_found[0]
         # Browser eke tab eka audio play karanawada kiyala pause guess ekak
         paused = _audio_state(browser.exe_prefixes) is False
-        return Playing(Player(site, browser.exe_prefixes, ""), title, paused, hwnd, site)
+        return Playing(Player(site, browser.exe_prefixes, ""), title, paused, hwnd, site, plain)
     return None
 
 

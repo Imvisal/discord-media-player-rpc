@@ -98,6 +98,10 @@ class SettingsWindow:
         self._check(page, "web_youtube", "Also detect films and series on YouTube",
                     "Off by default. Only a YouTube tab that is playing sound is looked at, and "
                     "only a real film or series is shown.")
+        self._check(page, "web_youtube_all", "Show any YouTube video I'm watching (not just films)",
+                    "Off by default. Shows the video's title on Discord as \"Watching YouTube\" with an "
+                    "elapsed timer. The title is not looked up online. Only a YouTube tab that is "
+                    "playing sound is used, and privacy mode hides the title.")
         tk.Label(page, text="Optional: only these sites, one per line, as written in the tab title:",
                  bg=BG, fg=TEXT, font=(FONT, 9), justify="left", wraplength=WRAP).pack(anchor="w",
                                                                                      pady=(6, 4))
