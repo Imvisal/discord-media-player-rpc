@@ -120,6 +120,10 @@ try:
     from pycaw.pycaw import AudioUtilities
 except Exception:
     AudioUtilities = None
+try:
+    import comtypes
+except Exception:
+    comtypes = None
 
 
 def _audio_state(prefixes):
@@ -127,6 +131,27 @@ def _audio_state(prefixes):
     None = audio session ekak nae (dann nae; video ekata audio nathi wage welawata)."""
     if AudioUtilities is None:
         return None
+    # COM must be initialised on every thread that uses it. The detection worker is
+    # a background thread, so without this the audio lookup fails there (it only
+    # worked on the GUI thread, e.g. from the "What do I see now?" button).
+    com_ready = False
+    if comtypes is not None:
+        try:
+            comtypes.CoInitialize()
+            com_ready = True
+        except Exception:
+            pass
+    try:
+        return _audio_state_inner(prefixes)
+    finally:
+        if com_ready:
+            try:
+                comtypes.CoUninitialize()
+            except Exception:
+                pass
+
+
+def _audio_state_inner(prefixes):
     try:
         sessions = AudioUtilities.GetAllSessions()
     except Exception:
